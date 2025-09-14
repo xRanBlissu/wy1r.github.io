@@ -1,0 +1,101 @@
+/* main.css — minimal al-folio-like theme, tuned for this single page */
+:root{
+  --bg: #ffffff;
+  --text: #222222;
+  --muted: #6b7280;
+  --primary: #c026d3; /* purple-600 */
+  --link: #6d28d9;
+  --border: #e5e7eb;
+  --card: #fafafa;
+  --footer-h: 44px; /* default, will be updated by JS */
+  --footer-gap: 96px; /* extra whitespace above footer to match design */
+}
+
+/* Dark theme */
+html.dark{
+  --bg: #0f1115;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #a855f7;
+  --link: #c084fc;
+  --border: #1f2937;
+  --card: #111318;
+}
+
+html,body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  line-height: 1.6;
+  padding-bottom: var(--footer-h); /* reserve space for fixed footer */
+}
+
+/* Navbar */
+.navbar{
+  backdrop-filter: saturate(180%) blur(8px);
+}
+.navbar .nav-link{
+  color: var(--text) !important;
+  opacity: .85;
+}
+.navbar .nav-link:hover{ opacity: 1; color: var(--primary) !important; }
+.navbar .navbar-brand{ color: var(--text) !important; font-weight: 600; }
+
+/* Theme toggle */
+.toggle-container{ display:flex; align-items:center; margin-left:.5rem; }
+#light-toggle{ background: transparent; border: 0; color: var(--text); font-size: 1.05rem; }
+#light-toggle .fa-sun{ display:none; }
+html.dark #light-toggle .fa-sun{ display:inline-block; }
+html.dark #light-toggle .fa-moon{ display:none; }
+
+/* Progress bar */
+/* Progress bar (div version) */
+#progress{ position: fixed; left:0; right:0; top:0; height:3px; width:100%; z-index:1029; background: transparent; }
+#progress .progress-bar{ display:block; height:100%; width:0%; background: var(--primary); transition: width .1s linear; }
+
+/* Page */
+.post-title{ font-size: 2.2rem; font-weight: 700; margin-bottom:.25rem; }
+.post .desc{ color: var(--muted); }
+
+/* Always keep some space before fixed footer so content never visually touches it */
+[role="main"]{ padding-bottom: calc(var(--footer-h) + var(--footer-gap)); }
+
+.profile{ max-width: 320px; }
+.profile img{ box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.more-info{ color: var(--muted); font-size: .95rem; }
+
+/* Lists */
+.news th{ white-space: nowrap; color: var(--muted); font-weight: 600; }
+.news td a{ color: var(--link); }
+.news td a:hover{ color: var(--primary); text-decoration: none; }
+
+/* Social */
+.contact-icons a{ color: var(--text); opacity:.75; margin-right: .75rem; font-size: 1.25rem; }
+.contact-icons a:hover{ color: var(--primary); opacity:1; }
+.contact-note{ color: var(--muted); font-size: .875rem; margin-top:.5rem; }
+
+/* Footer */
+/* Dark bar footer fixed at bottom */
+footer.fixed-bottom{
+  background: #000000;
+  color: #d1d5db;
+  font-size: .86rem;
+  border-top: 1px solid #000;
+  padding: .65rem 0;
+}
+footer.fixed-bottom a{ color: #cbd5e1; }
+footer.fixed-bottom a:hover{ color: #ffffff; }
+footer a{ color: var(--link); }
+
+/* Code highlight stylesheet fallbacks to avoid 404 blink */
+#highlight_theme_light, #highlight_theme_dark { display: block; }
+
+/* Typography tweaks */
+h2{ font-weight:700; font-size:1.6rem; margin-top:2rem; }
+a{ color: var(--link); }
+a:hover{ color: var(--primary); text-decoration: none; }
+
+/* Small devices spacing */
+@media (max-width: 576px){
+  .post .desc{ margin-bottom: .75rem; }
+}

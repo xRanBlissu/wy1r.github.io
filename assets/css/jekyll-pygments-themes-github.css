@@ -1,0 +1,4 @@
+/* Minimal light code block style (placeholder) */
+pre, code { background: #f6f8fa; color: #24292e; }
+pre { padding: .75rem; border-radius: 6px; overflow:auto; }
+code { padding: .1rem .25rem; border-radius: 4px; }

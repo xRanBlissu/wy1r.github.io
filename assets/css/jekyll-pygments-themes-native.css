@@ -1,0 +1,4 @@
+/* Minimal dark code block style (placeholder) */
+html.dark pre, html.dark code { background: #0b1220; color: #e6edf3; }
+html.dark pre { padding: .75rem; border-radius: 6px; overflow:auto; }
+html.dark code { padding: .1rem .25rem; border-radius: 4px; }
